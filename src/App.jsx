@@ -1,11 +1,20 @@
-import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 
+import { useState } from "react";
+import {
+  Routes,
+  Route,
+  Navigate,
+  useLocation
+} from "react-router-dom";
+
+import LandingPage from "./pages/LandingPage";
 import LoginSelection from "./pages/LoginSelection";
 import FacultyLogin from "./pages/FacultyLogin";
 import StudentLogin from "./pages/StudentLogin";
 
 import Navbar from "./components/Navbar";
 import StudentNavbar from "./components/StudentNavbar";
+import IntroScreen from "./components/IntroScreen";
 
 import Dashboard from "./pages/Dashboard";
 import Home from "./pages/Home";
@@ -21,49 +30,94 @@ import StudentFiles from "./pages/StudentFiles";
 
 import "./App.css";
 
+// Keep ProtectedRoute outside App
+function ProtectedRoute({ children, allowedRole }) {
+  const isLoggedIn = localStorage.getItem("isLoggedIn") === "true";
+  const role = (localStorage.getItem("role") || "").toLowerCase();
+
+  if (!isLoggedIn) {
+    return <Navigate to="/" replace />;
+  }
+
+  if (allowedRole && role !== allowedRole) {
+    if (role === "student") {
+      return <Navigate to="/student-dashboard" replace />;
+    }
+
+    if (role === "faculty") {
+      return <Navigate to="/dashboard" replace />;
+    }
+
+    return <Navigate to="/" replace />;
+  }
+
+  return children;
+}
+
 function App() {
-  const isLoggedIn = localStorage.getItem("isLoggedIn");
   const location = useLocation();
 
-  const ProtectedRoute = ({ children }) => {
-    return isLoggedIn ? children : <Navigate to="/" replace />;
+  const isLoggedIn = localStorage.getItem("isLoggedIn") === "true";
+  const role = (localStorage.getItem("role") || "").toLowerCase();
+
+  const [showIntro, setShowIntro] = useState(() => {
+    return (
+      location.pathname === "/" &&
+      sessionStorage.getItem("eduvaultIntroSeen") !== "true"
+    );
+  });
+
+  const handleIntroFinish = () => {
+    sessionStorage.setItem("eduvaultIntroSeen", "true");
+    setShowIntro(false);
   };
 
   const hideNavbar =
     location.pathname === "/" ||
+    location.pathname === "/select-role" ||
     location.pathname === "/faculty-login" ||
     location.pathname === "/student-login" ||
     location.pathname === "/dashboard" ||
     location.pathname === "/student-dashboard";
 
-  const isStudentPage =
-    location.pathname === "/student-profile" ||
-    location.pathname === "/student-files";
-
   const isFacultyPage =
     location.pathname === "/home" ||
     location.pathname === "/about" ||
     location.pathname === "/materials" ||
-    location.pathname.startsWith("/materials/") ||
-    location.pathname === "/contact" ||
-    location.pathname === "/messages";
+    location.pathname.startsWith("/materials/") ;
+    
+
+  const isStudentPage =
+    location.pathname === "/student-profile" ||
+    location.pathname === "/student-files" ||
+    location.pathname === "/contact"||
+     location.pathname === "/messages";
 
   return (
     <div className="layout">
-      {!hideNavbar && isLoggedIn && isFacultyPage && <Navbar />}
 
-      {!hideNavbar && isLoggedIn && isStudentPage && <StudentNavbar />}
+      {isLoggedIn &&
+        role === "faculty" &&
+        !hideNavbar &&
+        isFacultyPage && <Navbar />}
+
+      {isLoggedIn &&
+        role === "student" &&
+        !hideNavbar &&
+        isStudentPage && <StudentNavbar />}
 
       <div className="page-content">
         <Routes>
-          <Route path="/" element={<LoginSelection />} />
+
+          <Route path="/" element={<LandingPage />} />
+          <Route path="/select-role" element={<LoginSelection />} />
           <Route path="/faculty-login" element={<FacultyLogin />} />
           <Route path="/student-login" element={<StudentLogin />} />
 
           <Route
             path="/dashboard"
             element={
-              <ProtectedRoute>
+              <ProtectedRoute allowedRole="faculty">
                 <Dashboard />
               </ProtectedRoute>
             }
@@ -72,7 +126,7 @@ function App() {
           <Route
             path="/home"
             element={
-              <ProtectedRoute>
+              <ProtectedRoute allowedRole="faculty">
                 <Home />
               </ProtectedRoute>
             }
@@ -90,7 +144,7 @@ function App() {
           <Route
             path="/materials"
             element={
-              <ProtectedRoute>
+              <ProtectedRoute allowedRole="faculty">
                 <Materials />
               </ProtectedRoute>
             }
@@ -99,17 +153,8 @@ function App() {
           <Route
             path="/materials/:category"
             element={
-              <ProtectedRoute>
+              <ProtectedRoute allowedRole="faculty">
                 <CategoryFiles />
-              </ProtectedRoute>
-            }
-          />
-
-          <Route
-            path="/contact"
-            element={
-              <ProtectedRoute>
-                <Contact />
               </ProtectedRoute>
             }
           />
@@ -117,8 +162,17 @@ function App() {
           <Route
             path="/messages"
             element={
-              <ProtectedRoute>
+              <ProtectedRoute allowedRole="student">
                 <Messages />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/contact"
+            element={
+              <ProtectedRoute allowedRole="student">
+                <Contact />
               </ProtectedRoute>
             }
           />
@@ -126,7 +180,7 @@ function App() {
           <Route
             path="/student-dashboard"
             element={
-              <ProtectedRoute>
+              <ProtectedRoute allowedRole="student">
                 <StudentDashboard />
               </ProtectedRoute>
             }
@@ -135,7 +189,7 @@ function App() {
           <Route
             path="/student-profile"
             element={
-              <ProtectedRoute>
+              <ProtectedRoute allowedRole="student">
                 <StudentProfile />
               </ProtectedRoute>
             }
@@ -144,13 +198,21 @@ function App() {
           <Route
             path="/student-files"
             element={
-              <ProtectedRoute>
+              <ProtectedRoute allowedRole="student">
                 <StudentFiles />
               </ProtectedRoute>
             }
           />
+
+          <Route path="*" element={<Navigate to="/" replace />} />
+
         </Routes>
       </div>
+
+      {showIntro && location.pathname === "/" && (
+        <IntroScreen onFinish={handleIntroFinish} />
+      )}
+
     </div>
   );
 }

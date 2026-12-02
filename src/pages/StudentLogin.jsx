@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./StudentLogin.css";
@@ -13,18 +14,15 @@ const StudentLogin = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    if (!student.rollNo || !student.password) {
+    if (!student.rollNo.trim() || !student.password) {
       alert("Please fill all fields");
       return;
     }
 
-    // Demo Login
     if (student.password === "1234") {
       localStorage.setItem("isLoggedIn", "true");
-      localStorage.setItem("role", "Student");
-
-      // Store logged-in student's roll number
-      localStorage.setItem("studentRollNo", student.rollNo);
+      localStorage.setItem("role", "student");
+      localStorage.setItem("studentRollNo", student.rollNo.trim());
 
       navigate("/student-dashboard", {
         replace: true,
@@ -35,59 +33,102 @@ const StudentLogin = () => {
   };
 
   return (
-    <div className="login-container">
+    <div className="student-login-page">
+
+      {/* Background Effects */}
+      <div className="login-glow glow-one"></div>
+      <div className="login-glow glow-two"></div>
+      <div className="login-glow glow-three"></div>
+
       {/* Back Button */}
       <button
-        className="back-btn"
+        className="student-back-btn"
         onClick={() => navigate("/")}
       >
-        ← Back
+        <span>←</span> Back
       </button>
 
-      <div className="login-card">
-        <h1>Student Login</h1>
+      {/* Login Card */}
+      <div className="student-login-card">
 
-        <p>Academic Resource Management Portal</p>
+        {/* Intro Screen Logo */}
+        <div className="student-logo-container">
+          <img
+            src="/eduvault-logo.png"
+            alt="EduVault"
+            className="student-login-logo"
+          />
+        </div>
+
+        <div className="student-login-heading">
+          <h1>Welcome Back!</h1>
+          <p>Student Login</p>
+        </div>
+
+        <div className="student-login-divider"></div>
+
+        <p className="student-login-description">
+          Access your learning materials and resources
+        </p>
 
         <form onSubmit={handleSubmit}>
-          <input
-            type="text"
-            placeholder="Enter Roll Number"
-            value={student.rollNo}
-            onChange={(e) =>
-              setStudent({
-                ...student,
-                rollNo: e.target.value,
-              })
-            }
-            required
-          />
 
-          <input
-            type="password"
-            placeholder="Enter Password"
-            value={student.password}
-            onChange={(e) =>
-              setStudent({
-                ...student,
-                password: e.target.value,
-              })
-            }
-            required
-          />
+          <div className="student-input-group">
+            <label>Roll Number</label>
+            <input
+              type="text"
+              placeholder="Enter your roll number"
+              value={student.rollNo}
+              onChange={(e) =>
+                setStudent({
+                  ...student,
+                  rollNo: e.target.value,
+                })
+              }
+              required
+            />
+          </div>
+
+          <div className="student-input-group">
+            <label>Password</label>
+            <input
+              type="password"
+              placeholder="Enter your password"
+              value={student.password}
+              onChange={(e) =>
+                setStudent({
+                  ...student,
+                  password: e.target.value,
+                })
+              }
+              required
+            />
+          </div>
 
           <button
             type="submit"
-            className="login-btn"
+            className="student-login-submit"
           >
-            Login
+            Login to EduVault
+            <span> →</span>
           </button>
 
-          <p className="demo-password">
-            Demo Password: 1234
-          </p>
         </form>
+
+        <p className="student-demo-password">
+          Demo Password: <span>1234</span>
+        </p>
+
+        <div className="student-login-footer">
+          <span>LEARN</span>
+          <span className="footer-dot">•</span>
+          <span>SHARE</span>
+          <span className="footer-dot">•</span>
+          <span>ACHIEVE</span>
+        </div>
+
       </div>
+
     </div>
   );
 };

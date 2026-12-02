@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./Messages.css";
 
-const API_URL = "https://academic-resource-management.onrender.com";
+const API_URL = "http://localhost:5000";
 
 const Messages = () => {
   const [messages, setMessages] = useState([]);

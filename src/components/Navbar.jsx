@@ -47,9 +47,7 @@ function Navbar() {
           <Link to="/materials">Materials</Link>
         </li>
 
-        <li>
-          <Link to="/contact">Contact</Link>
-        </li>
+        
       </ul>
 
       {/* Right Section */}

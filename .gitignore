@@ -24,3 +24,10 @@ dist-ssr
 *.sw?
 Backend/.env
 Backend/node_modules/
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Backend environment files
+Backend/.env

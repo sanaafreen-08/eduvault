@@ -1,30 +1,21 @@
+
 const mysql = require("mysql2");
 
 const db = mysql.createConnection({
-
-  host: process.env.autorack.proxy.rlwy.net,
-
-  user: process.env.root,
-
-  password: process.env.AbqcoSEQpzNliJHsxRvGnGaaVCaQwzcj,
-
-  database: process.env.railway,
-
+  host: "localhost",
+  user: "root",
+  password: process.env.DB_PASSWORD,
+  database: "eduvault",
+  port: 3306,
   timezone: "+05:30"
-
 });
 
-
-db.connect((err)=>{
-
-  if(err){
-    console.log("Database connection failed",err);
+db.connect((err) => {
+  if (err) {
+    console.log("Database connection failed:", err.message);
+  } else {
+    console.log("MySQL Connected Successfully!");
   }
-  else{
-    console.log("MySQL Connected Successfully");
-  }
-
 });
-
 
 module.exports = db;

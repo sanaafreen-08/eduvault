@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import "./Contact.css";
 import developersLogo from "../assets/developers-logo.jpeg";
 
-const API_URL = "https://academic-resource-management.onrender.com";
+const API_URL = "http://localhost:5000";
 
 const Contact = () => {
   const [form, setForm] = useState({
@@ -109,7 +109,7 @@ const Contact = () => {
           </button>
         </form>
 
-        <Link to="/Messages">
+        <Link to="/messages">
           <button
             type="button"
             className="btn"

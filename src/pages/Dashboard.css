@@ -1,238 +1,275 @@
-/* =========================
-FACULTY DASHBOARD
-========================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* MAIN DASHBOARD */
 
 .dashboard-container {
-
   min-height: 100vh;
   width: 100%;
-
   display: flex;
   flex-direction: column;
-
   align-items: center;
   justify-content: center;
-
-  padding-top: 80px;
-  padding-bottom: 40px;
+  padding: 50px 20px 30px;
 
   background:
-  linear-gradient(
-    -45deg,
-    #667eea,
-    #764ba2,
-    #ff6b6b,
-    #feca57
-  );
+    radial-gradient(circle at 15% 20%, rgba(124,58,237,0.2), transparent 35%),
+    radial-gradient(circle at 85% 80%, rgba(59,130,246,0.15), transparent 35%),
+    linear-gradient(135deg, #080d20, #17143b, #321060);
 
-  background-size: 400% 400%;
-
-  animation: gradientBG 10s ease infinite;
+  position: relative;
+  overflow: hidden;
 }
 
-/* TITLE */
+/* BACKGROUND GLOW */
+
+.dashboard-container::before,
+.dashboard-container::after {
+  content: "";
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+.dashboard-container::before {
+  background: #9333ea;
+  top: 5%;
+  left: -100px;
+}
+
+.dashboard-container::after {
+  background: #2563eb;
+  bottom: 5%;
+  right: -100px;
+}
+
+/* HEADING */
 
 .dashboard-container h1 {
-
-  color: white;
-
-  font-size: 3.5rem;
-
-  margin-bottom: 40px;
-
+  color: #ffffff;
+  font-size: 2.8rem;
+  font-weight: 800;
   text-align: center;
+  margin-bottom: 12px;
+  position: relative;
+  z-index: 1;
 
-  text-shadow:
-  2px 3px 10px rgba(0,0,0,0.3);
+  text-shadow: 0 5px 25px rgba(147,51,234,0.3);
 }
 
+.dashboard-subtitle {
+  color: #c4b5fd;
+  font-size: 15px;
+  letter-spacing: 4px;
+  font-weight: 500;
+  text-align: center;
+  margin-bottom: 50px;
+  position: relative;
+  z-index: 1;
+}
 
-/* MENU GRID */
+/* DASHBOARD MENU */
 
 .dashboard-menu {
-
   display: grid;
-
-  grid-template-columns:
-  repeat(2, 250px);
-
+  grid-template-columns: repeat(3, 250px);
   gap: 25px;
-
-  margin-top: 20px;
+  width: fit-content;
+  margin-top: 10px;
+  position: relative;
+  z-index: 1;
 }
-
 
 /* MENU BUTTONS */
 
 .menu-btn {
-
+  min-height: 90px;
   padding: 22px;
-
-  border: none;
-
+  border: 1px solid rgba(255,255,255,0.13);
   border-radius: 20px;
 
-  background:
-  rgba(255,255,255,0.18);
+  background: rgba(255,255,255,0.07);
+  backdrop-filter: blur(15px);
 
-  backdrop-filter: blur(12px);
-
-  color: white;
-
-  font-size: 20px;
-
-  font-weight: bold;
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 600;
 
   cursor: pointer;
+  transition: all 0.3s ease;
 
-  transition: .3s ease;
-
-  box-shadow:
-  0 8px 25px rgba(0,0,0,0.2);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
 }
-
 
 .menu-btn:hover {
-
-  transform:
-  translateY(-8px)
-  scale(1.05);
-
-  background:
-  rgba(255,255,255,0.3);
+  transform: translateY(-7px);
+  background: rgba(124,58,237,0.25);
+  border-color: rgba(196,181,253,0.6);
+  box-shadow: 0 15px 35px rgba(124,58,237,0.25);
 }
-
 
 /* LOGOUT BUTTON */
 
 .logout-btn {
-
-  grid-column: span 2;
-
-  padding: 18px;
+  grid-column: span 3;
+  width: 100%;
+  min-height: 65px;
+  padding: 17px;
 
   border: none;
+  border-radius: 18px;
 
-  border-radius: 20px;
-
-  background: #ef4444;
+  background: linear-gradient(135deg, #dc2626, #f43f5e);
 
   color: white;
-
-  font-size: 20px;
-
-  font-weight: bold;
+  font-size: 17px;
+  font-weight: 700;
 
   cursor: pointer;
+  transition: all 0.3s ease;
 
-  transition: .3s ease;
+  box-shadow: 0 8px 25px rgba(220,38,38,0.2);
 }
-
 
 .logout-btn:hover {
-
-  background: #dc2626;
-
-  transform: scale(1.05);
+  transform: translateY(-4px);
+  background: linear-gradient(135deg, #b91c1c, #e11d48);
+  box-shadow: 0 12px 30px rgba(220,38,38,0.35);
 }
-
 
 /* FOOTER */
 
+.footer {
+  margin-top: 55px;
 
-.footer{
-  margin-top:40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
 
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  align-items:center;
-
-  text-align:center;
+  text-align: center;
+  position: relative;
+  z-index: 1;
 }
 
-.developers-logo-container{
-  width:120px;
-  height:120px;
+.developers-logo-container {
+  width: 110px;
+  height: 110px;
 
-  border-radius:50%;
-  overflow:hidden;
+  border-radius: 50%;
+  overflow: hidden;
 
-  display:flex;
-  justify-content:center;
-  align-items:center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 
-  margin-bottom:15px;
+  margin-bottom: 15px;
 
-  box-shadow:0 8px 20px rgba(0,0,0,0.25);
+  border: 3px solid rgba(196,181,253,0.35);
 
-  transition:0.3s ease;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+
+  transition: 0.3s ease;
 }
 
-.developers-logo-container:hover{
-  transform:scale(1.05);
+.developers-logo-container:hover {
+  transform: scale(1.08);
+  box-shadow: 0 10px 30px rgba(147,51,234,0.35);
 }
 
-.developers-logo{
-  width:100%;
-  height:100%;
-
-  object-fit:cover;
+.developers-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
-.footer-text{
-  color:white;
-  font-size:15px;
-  font-weight:600;
+.footer-text {
+  color: #c4b5fd;
+  font-size: 13px;
+  font-weight: 500;
 }
 
+/* TABLET RESPONSIVE */
 
-/* BACKGROUND ANIMATION */
-
-@keyframes gradientBG {
-
-  0% {
-    background-position: 0% 50%;
-  }
-
-  50% {
-    background-position: 100% 50%;
-  }
-
-  100% {
-    background-position: 0% 50%;
-  }
-}
-
-
-/* RESPONSIVE */
-
-@media(max-width:768px) {
-
-  .dashboard-container {
-    padding-top: 40px;
-  }
+@media (max-width: 900px) {
 
   .dashboard-menu {
-
-    grid-template-columns: 1fr;
-
+    grid-template-columns: repeat(2, minmax(220px, 250px));
     width: 100%;
-  }
-
-  .menu-btn {
-    width: 100%;
+    max-width: 525px;
   }
 
   .logout-btn {
-    grid-column: span 1;
+    grid-column: span 2;
+  }
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+
+  .dashboard-container {
+    padding: 60px 20px 30px;
   }
 
   .dashboard-container h1 {
     font-size: 2rem;
   }
 
-  .footer {
-    margin-top: 50px;
+  .dashboard-subtitle {
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 35px;
   }
+
+  .dashboard-menu {
+    grid-template-columns: 1fr;
+    width: 100%;
+    max-width: 400px;
+    gap: 18px;
+  }
+
+  .menu-btn {
+    width: 100%;
+    min-height: 70px;
+    font-size: 16px;
+  }
+
+  .logout-btn {
+    grid-column: span 1;
+  }
+
+  .footer {
+    margin-top: 45px;
+  }
+
+  .developers-logo-container {
+    width: 90px;
+    height: 90px;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 400px) {
+
+  .dashboard-container h1 {
+    font-size: 1.65rem;
+  }
+
+  .dashboard-subtitle {
+    font-size: 10px;
+  }
+
 }
