@@ -1,6 +1,10 @@
 
 const mysql = require("mysql2");
 
+const sslEnabled = process.env.TIDB_ENABLE_SSL === "true";
+
+console.log("TiDB TLS enabled:", sslEnabled);
+
 const db = mysql.createConnection({
   host: process.env.DB_HOST,
   user: process.env.DB_USER,
@@ -9,10 +13,9 @@ const db = mysql.createConnection({
   port: Number(process.env.DB_PORT || 4000),
   timezone: "+05:30",
 
-  // TiDB Cloud Starter requires TLS
-  ssl: {
-    minVersion: "TLSv1.2"
-  }
+  ssl: sslEnabled
+    ? { minVersion: "TLSv1.2" }
+    : null
 });
 
 db.connect((err) => {
