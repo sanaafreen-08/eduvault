@@ -1,6 +1,10 @@
 
 const mysql = require("mysql2");
 
+const isCloudDatabase =
+  process.env.DB_HOST &&
+  process.env.DB_HOST !== "localhost";
+
 const db = mysql.createConnection({
   host: process.env.DB_HOST || "localhost",
   user: process.env.DB_USER || "root",
@@ -8,14 +12,12 @@ const db = mysql.createConnection({
   database: process.env.DB_NAME || "eduvault",
   port: Number(process.env.DB_PORT || 3306),
   timezone: "+05:30",
-  ...(process.env.DB_SSL_CA
-    ? {
-        ssl: {
-          ca: process.env.DB_SSL_CA.replace(/\\n/g, "\n"),
-          rejectUnauthorized: true
-        }
-      }
-    : {})
+
+  ...(isCloudDatabase && {
+    ssl: {
+      minVersion: "TLSv1.2"
+    }
+  })
 });
 
 db.connect((err) => {
