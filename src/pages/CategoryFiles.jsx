@@ -3,7 +3,7 @@ import { useParams, useNavigate } from "react-router-dom";
 import { useState, useEffect, useCallback } from "react";
 import "./CategoryFiles.css";
 
-const API_URL = "http://https://eduvault-backend-8m0e.onrender.com";
+const API_URL = "https://eduvault-backend-8m0e.onrender.com";
 
 function CategoryFiles() {
   const { category } = useParams();

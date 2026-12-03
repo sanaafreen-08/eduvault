@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom";
 import "./Materials.css";
 import developersLogo from "../assets/developers-logo.jpeg";
 
-const API_URL = "http://https://eduvault-backend-8m0e.onrender.com";
+const API_URL = "https://eduvault-backend-8m0e.onrender.com";
 
 const categories = [
   "PowerPoint PPTs",

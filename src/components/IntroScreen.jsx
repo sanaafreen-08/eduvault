@@ -4,6 +4,8 @@ import "./IntroScreen.css";
 
 export default function IntroScreen({ onFinish }) {
   const [leaving, setLeaving] = useState(false);
+  const [soundPlaying, setSoundPlaying] = useState(false);
+
   const audioRef = useRef(null);
   const finished = useRef(false);
 
@@ -22,18 +24,39 @@ export default function IntroScreen({ onFinish }) {
     }, 1000);
   };
 
+  const handleSoundClick = async () => {
+    const audio = audioRef.current;
+
+    if (!audio) return;
+
+    if (!audio.paused) {
+      audio.pause();
+      return;
+    }
+
+    // Restart the sound if it has already finished.
+    if (audio.ended) {
+      audio.currentTime = 0;
+    }
+
+    try {
+      await audio.play();
+    } catch (error) {
+      console.error("Unable to play intro sound:", error);
+    }
+  };
+
   useEffect(() => {
     const audio = audioRef.current;
 
-    // Automatically attempt to play the intro sound.
     if (audio) {
       audio.volume = 0.8;
+
       audio.play().catch((error) => {
-        console.log("Browser blocked automatic audio playback:", error);
+        console.log("Automatic audio playback was blocked:", error);
       });
     }
 
-    // Intro duration: approximately 9 seconds.
     const timer = setTimeout(finishIntro, 9000);
 
     return () => {
@@ -49,6 +72,9 @@ export default function IntroScreen({ onFinish }) {
         ref={audioRef}
         src="/sounds/logo-reveal.mp3"
         preload="auto"
+        onPlay={() => setSoundPlaying(true)}
+        onPause={() => setSoundPlaying(false)}
+        onEnded={() => setSoundPlaying(false)}
       />
 
       <div className="intro-stars"></div>
@@ -74,8 +100,17 @@ export default function IntroScreen({ onFinish }) {
         </p>
 
         <button
+          className="intro-listen-button"
+          onClick={handleSoundClick}
+          type="button"
+        >
+          {soundPlaying ? "Ⅱ  Pause Sound" : "♫  Play Intro Sound"}
+        </button>
+
+        <button
           className="intro-skip"
           onClick={finishIntro}
+          type="button"
         >
           Skip Intro →
         </button>

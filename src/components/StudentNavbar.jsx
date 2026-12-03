@@ -3,7 +3,7 @@ import { NavLink, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import "./StudentNavbar.css";
 
-const API_URL = "http://https://eduvault-backend-8m0e.onrender.com";
+const API_URL = "https://eduvault-backend-8m0e.onrender.com";
 
 function StudentNavbar() {
   const navigate = useNavigate();

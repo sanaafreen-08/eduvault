@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./Messages.css";
 
-const API_URL = "http://https://eduvault-backend-8m0e.onrender.com";
+const API_URL = "https://eduvault-backend-8m0e.onrender.com";
 
 const Messages = () => {
   const [messages, setMessages] = useState([]);
