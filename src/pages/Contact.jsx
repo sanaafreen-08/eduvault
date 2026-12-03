@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import "./Contact.css";
 import developersLogo from "../assets/developers-logo.jpeg";
 
-const API_URL = "http://localhost:5000";
+const API_URL = "http://https://eduvault-backend-8m0e.onrender.com";
 
 const Contact = () => {
   const [form, setForm] = useState({

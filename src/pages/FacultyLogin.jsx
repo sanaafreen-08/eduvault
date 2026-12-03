@@ -3,7 +3,7 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./FacultyLogin.css";
 
-const API_URL = "http://localhost:5000";
+const API_URL = "http://https://eduvault-backend-8m0e.onrender.com";
 
 function FacultyLogin() {
   const [isRegister, setIsRegister] = useState(false);
